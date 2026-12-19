@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>NIEBLA EN KIOTO</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#edd5b3"/>
+      <stop offset="1" stop-color="#939494"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <circle cx="135" cy="117" r="75" fill="#cf4f42"/>
+  <path fill="#a45856" d="M0 170l65-51 49 24 61-32 65 34v91H0z"/>
+  <path fill="#cdad9d" d="M0 163l81 13 54-23 76-21 29 26v102H0z"/>
+  <g fill="#4a3844">
+    <path d="M108 71v132h4V71z"/>
+    <path id="roof" d="M58 120q23 3 52-28 31 30 52 28l-8 7-20-2v23H86v-23l-20 2z"/>
+    <use href="#roof" transform="translate(-13 19) scale(1.12)"/>
+    <use href="#roof" transform="translate(-26 38) scale(1.24)"/>
+  </g>
+  <path fill="#ece3ce" opacity=".8" d="M0 174l136 2 104 18-120-7L0 212z"/>
+  <path fill="#323140" d="M0 173l96 51 84-26 60-37v189H0z"/>
+  <g fill="#352c36"><path d="M0 0h9l5 36 61 39-55-23 12 70L66 180l-42-53-16-48L0 80zM17 33q25-40 56-25-24 0-56 25"/>
+    <path id="sakura" fill="#df8369" d="M0 0q13-25 16 1 18 2 0 9-9 12-10-1Q-9 10 0 0"/>
+    <use href="#sakura" x="30" y="46"/><use href="#sakura" x="50" y="56"/><use href="#sakura" x="21" y="20"/>
+  </g>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#f8cea4" font-family="Georgia,serif" font-size="27" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="273">NIEBLA</text>
+    <text x="120" y="302.7">EN KIOTO</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">TEO BRISAMAR</text>
+  </g>
+</svg>

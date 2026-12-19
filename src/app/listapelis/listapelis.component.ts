@@ -1,247 +1,181 @@
-import { Component, AfterViewInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { NgIf, NgFor } from '@angular/common';
-import { DialogModule } from 'primeng/dialog';
-
-
-type Peli = {
-  id: number;
-  titulo: string;
-  imagen: string;
-  autor: string;
-  descripcion: string;
-};
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Borrador, Campo, Catalogo, Categoria, categorias, normalizar, Obra } from '../catalogo';
+import { PortadaComponent } from '../portada.component';
 
 @Component({
   selector: 'app-lista-peli',
-  standalone: true,
-  imports: [
-    ButtonModule, 
-    FormsModule,
-    NgIf, 
-    NgFor, 
-    DialogModule
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, PortadaComponent, RouterLink],
   templateUrl: './listapelis.component.html',
   styleUrl: './listapelis.component.css'
 })
+export class ListapelisComponent implements OnInit {
+  @ViewChild('ficha', { static: true }) ficha!: ElementRef<HTMLDialogElement>;
+  private readonly ruta = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly catalogo = inject(Catalogo);
+  readonly categoria: Categoria = this.ruta.snapshot.data['categoria'] ?? categorias[0];
+  readonly registrosPorPagina = 9;
+  readonly etiquetas: Record<Campo, string> = {
+    nombre: 'Título', autor: 'Autoría', imagen: 'Portada (URL https:// o assets/…)', anio: 'Año',
+    descripcion: 'Descripción', paises: 'Países', plataformas: 'Plataformas', generos: 'Géneros',
+    duraciones: 'Duración (min)', puntos: 'Nota sobre 10'
+  };
+  private obras: Obra[] = [];
+  private filtradas: Obra[] = [];
+  campos: Campo[] = [];
+  registrosPaginados: Obra[] = [];
+  paginaActual = 1;
+  paginasTotales = 0;
+  paginas: number[] = [];
+  total = 0;
+  busquedaNombre = '';
+  busquedaAutor = '';
+  orden = '';
+  estado: 'cargando' | 'error' | 'listo' = 'cargando';
+  seleccion: Obra | null = null;
+  borrador: Borrador = { nombre: '' };
+  editando = false;
+  enviando = false;
+  error = '';
+  aviso = '';
 
-export class ListapelisComponent implements AfterViewInit {
+  ngOnInit(): void {
+    this.cargar();
+  }
 
-  constructor(private http: HttpClient) { }
-
-  pelis: Peli[] = [];
-  registrosPaginados: Peli[] = [];
-  paginaActual: number = 1;
-  registrosPorPagina: number = 9; // Ajusta según necesites
-  paginasTotales: number = 0;
-
-  arrayPaginas: number[] = [];
-
-  visible:boolean = false;
-  
-  busquedaNombre:string = '';
-  busquedaAutor:string = '';
-
-  peliSelected:any;
-
-  editando:boolean = false;
-  editarNombre:any = null;
-  editarImagen:any = null;
-  editarAutor:any = null;
-  editarDescripcion:any = null;
-
-  private obtenerPelis(): void {
-    const url = 'http://localhost:8080/v1/pelis';
-
-    this.http.get(url).subscribe(
-      (response:any) => {
-        const pelisResponse = response.pelis;
-
-        this.pelis = [];
-        for (let peli of pelisResponse) {
-          if (!this.busquedaNombre && !this.busquedaAutor) {
-            // No se quiere filtrar por nada
-            this.pelis.push(peli);
-          }
-          else if (this.busquedaNombre && !this.busquedaAutor) {
-            // Se quiere filtrar solo por nombre
-            if (peli.nombre.toLowerCase().includes(this.busquedaNombre.toLowerCase())) this.pelis.push(peli);
-          }
-          else if (!this.busquedaNombre && this.busquedaAutor) {
-            // Se quiere filtrar solo por autor
-            if (peli.autor.toLowerCase().includes(this.busquedaAutor.toLowerCase())) this.pelis.push(peli);
-          }
-          else if (this.busquedaNombre && this.busquedaAutor) {
-            // Se quiere filtrar por los dos campos
-            if ((peli.nombre.toLowerCase().includes(this.busquedaNombre.toLowerCase())) && (peli.autor.toLowerCase().includes(this.busquedaAutor.toLowerCase()))) {
-              this.pelis.push(peli);
-            }
-          }
-        }
-
-        this.paginarRegistros();
-
-        this.paginasTotales = this.getTotalPaginas();
-        this.arrayPaginas = Array(this.paginasTotales).fill(0).map((x, i) => i + 1);
-
+  cargar(): void {
+    this.estado = 'cargando';
+    this.catalogo.listar(this.categoria).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: ({ obras, campos }) => {
+        this.obras = obras;
+        this.campos = campos;
+        this.estado = 'listo';
+        this.filtrarBusqueda();
+        const id = Number(this.ruta.snapshot.queryParamMap.get('id'));
+        if (id) this.verDetalles(id);
       },
-      (error:any) => {
-        console.error('Error al obtener los pelis:', error);
-      }
+      error: () => this.estado = 'error'
+    });
+  }
+
+  filtrarBusqueda(): void {
+    this.aviso = '';
+    this.actualizar(1);
+  }
+
+  limpiar(): void {
+    this.busquedaNombre = this.busquedaAutor = '';
+    this.filtrarBusqueda();
+  }
+
+  private actualizar(pagina: number): void {
+    const nombre = normalizar(this.busquedaNombre);
+    const autor = normalizar(this.busquedaAutor);
+    this.filtradas = this.obras.filter(obra =>
+      normalizar(obra.nombre).includes(nombre) && normalizar(obra.autor).includes(autor)
     );
-
+    switch (this.orden) {
+      case 'titulo': this.filtradas.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')); break;
+      case 'anio': this.filtradas.sort((a, b) => (b.anio ?? 0) - (a.anio ?? 0)); break;
+      case 'nota': this.filtradas.sort((a, b) => (b.puntos ?? -1) - (a.puntos ?? -1)); break;
+    }
+    this.total = this.filtradas.length;
+    this.paginasTotales = Math.ceil(this.total / this.registrosPorPagina);
+    this.cambiarPagina(pagina);
   }
 
-  ngAfterViewInit() {
-    this.obtenerPelis();
-  }
-
-  paginarRegistros() {
+  cambiarPagina(nuevaPagina: number): void {
+    this.paginaActual = Math.max(1, Math.min(nuevaPagina, this.paginasTotales));
     const inicio = (this.paginaActual - 1) * this.registrosPorPagina;
-    const fin = inicio + this.registrosPorPagina;
-    this.registrosPaginados = this.pelis.slice(inicio, fin);
+    this.registrosPaginados = this.filtradas.slice(inicio, inicio + this.registrosPorPagina);
+    const primera = Math.max(1, Math.min(this.paginaActual - 2, this.paginasTotales - 4));
+    this.paginas = Array.from({ length: Math.min(this.paginasTotales, 5) }, (_, i) => primera + i);
   }
 
-  cambiarPagina(nuevaPagina: number) {
-    this.paginaActual = nuevaPagina;
-    this.paginarRegistros();
-  }
-
-  getTotalPaginas() {
-    return Math.ceil(this.pelis.length / this.registrosPorPagina);
-  }
-
-  verDetalles(id: number) {
-    const selected = this.pelis.find(item => item.id === id);
-    this.peliSelected = selected;
-    console.log(selected);
-  }
-
-  showDialog() {
-    this.visible = true;
-  }
-
-  filtrarBusqueda() {
-    this.obtenerPelis();
-  }
-
-  cerrarPopup() {
-    this.peliSelected = null;
-  }
-
-  editarPeli() {
-    this.editando = true;
-    this.editarNombre = this.peliSelected.nombre;
-    this.editarImagen = this.peliSelected.imagen;
-    this.editarAutor = this.peliSelected.autor;
-    this.editarDescripcion = this.peliSelected.descripcion;
-  }
-
-  guardarEdicion() {
-    const idToEdit = this.peliSelected.id;
-    if (!idToEdit) return;
-
+  verDetalles(id: number): void {
+    this.seleccion = this.obras.find(obra => obra.id === id) ?? null;
+    this.error = '';
     this.editando = false;
-    const url = `http://localhost:8080/v1/pelis/${idToEdit}`;
-
-    this.http.put(encodeURI(url), {
-      nombre: this.editarNombre,
-      autor: this.editarAutor,
-      imagen: this.editarImagen,
-      descripcion: this.editarDescripcion
-    }).subscribe(
-      (response:any) => {
-        alert("Peli editado correctamente");
-      },
-      (error:any) => {
-        alert('Error al editar el peli');
-      }
-    );
-
-
-
+    if (this.seleccion) this.ficha.nativeElement.showModal();
   }
 
-  borrarPeli() {
-
-    const idToDelete = this.peliSelected.id;
-    if (!idToDelete) return;
-
-    const url = `http://localhost:8080/v1/pelis?ids=[${idToDelete}]`;
-
-    this.http.delete(encodeURI(url)).subscribe(
-      (response:any) => {
-        alert("Peli borrado correctamente");
-      },
-      (error:any) => {
-        alert('Error al borrar el peli');
-      }
-    );
-
+  crear(): void {
+    if (!this.catalogo.editor()) return;
+    this.seleccion = null;
+    this.editar();
+    this.ficha.nativeElement.showModal();
   }
 
+  editar(): void {
+    this.error = '';
+    this.editando = true;
+    const seleccion = this.seleccion;
+    this.borrador = seleccion
+      ? Object.fromEntries(this.campos.map(c => [c, seleccion[c] ?? null])) as Borrador
+      : { nombre: '' };
+  }
 
-
-  subirImagen(event: any): void {
-    const archivo = event.target.files[0];
-    if (archivo) {
-      const formData = new FormData();
-      formData.append('fileToUpload', archivo, archivo.name);
-  
-      const urlUpload = 'http://pruebasjorgepallol1.com/upload.php';
-  
-      this.http.post(urlUpload, formData).subscribe({
-        next: (response: any) => {
-          console.log('Imagen subida con éxito', response);
-          this.editarImagen = response.url;
-        },
-        error: (error) => {
-          console.error('Error al subir la imagen:', error);
+  guardar(): void {
+    if (!this.editando || this.enviando || !this.catalogo.editor()) return;
+    const nombre = this.borrador.nombre.trim();
+    if (!nombre) {
+      this.error = 'Escribe un título.';
+      return;
+    }
+    const imagen = this.borrador.imagen?.trim();
+    if (imagen && !/^(?:https:\/\/[^/\s]+|\/?assets\/[^\s]+)/i.test(imagen)) {
+      this.error = 'Usa una dirección https:// o una ruta de assets/.';
+      return;
+    }
+    this.error = '';
+    this.enviando = true;
+    const id = this.seleccion?.id;
+    const datos = { ...this.borrador, nombre };
+    if (imagen !== undefined) datos.imagen = imagen;
+    this.catalogo.guardar(this.categoria, datos, id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: obra => {
+        if (id) {
+          this.obras = this.obras.map(anterior => anterior.id === id ? obra : anterior);
+          this.actualizar(this.paginaActual);
+        } else {
+          this.obras = [obra, ...this.obras];
+          this.orden = '';
+          this.limpiar();
         }
-      });
-    }
+        this.terminar('Se ha guardado «' + obra.nombre + '».');
+      },
+      error: err => this.fallo(err.status)
+    });
   }
 
+  borrar(): void {
+    const obra = this.seleccion;
+    if (!obra || this.enviando || !this.catalogo.editor()) return;
+    if (!window.confirm('¿Eliminar «' + obra.nombre + '» de ' + this.categoria.nombre + '?')) return;
+    this.enviando = true;
+    this.catalogo.borrar(this.categoria, obra.id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: () => {
+        this.obras = this.obras.filter(item => item.id !== obra.id);
+        this.actualizar(this.paginaActual);
+        this.terminar('Se ha eliminado «' + obra.nombre + '».');
+      },
+      error: err => this.fallo(err.status)
+    });
+  }
 
+  private terminar(aviso: string): void {
+    this.aviso = aviso;
+    this.enviando = this.editando = false;
+    this.ficha.nativeElement.close();
+  }
 
-  
-// ----------------------------------------------------------------------------- //
-
-
-
-
-
-editarpeli() {
-  this.editando = true;
-  this.editarNombre = this.peliSelected.nombre;
-  this.editarImagen = this.peliSelected.imagen;
-  this.editarAutor = this.peliSelected.autor;
-  this.editarDescripcion = this.peliSelected.descripcion;
-}
-
-
-
-borrarpeli() {
-
-  const idToDelete = this.peliSelected.id;
-  if (!idToDelete) return;
-
-  const url = `http://localhost:8080/v1/pelis?ids=[${idToDelete}]`;
-
-  this.http.delete(encodeURI(url)).subscribe(
-    (response:any) => {
-      alert("pelis borrado correctamente");
-    },
-    (error:any) => {
-      alert('Error al borrar el pelis');
-    }
-  );
-
-}
-
-
-
+  private fallo(estado: number): void {
+    this.enviando = false;
+    this.error = estado === 401 ? 'Vuelve a activar el acceso de edición.' :
+      estado === 400 ? 'Revisa los valores del formulario.' : 'No se pudo completar la operación. Vuelve a intentarlo.';
+  }
 }

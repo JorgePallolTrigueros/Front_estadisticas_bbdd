@@ -1,65 +1,73 @@
-<p>estadistica-pelis works!</p>
-
-
-Gráfico de barras de películas producidas por año.
-Nube de palabras de géneros más comunes.
-Gráfico de áreas mostrando la duración promedio de películas a lo largo del tiempo.
-Histograma de frecuencia de palabras en sinopsis.
-Gráfico de dispersión comparando duración y año de lanzamiento.
-Visualización de red de películas y sus directores o repartos comunes.
-
-
-
-<main class="main">
-
-  
-  <div class="card-group">
-    <div class="card">
-      <canvas id="primera-grafica"></canvas>
-      <div class="card-body">
-        <h5 class="card-title">Card titlee</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-        <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-      </div>
+<section class="pagina">
+  <header class="titulo">
+    <p class="etiqueta">Estadísticas</p>
+    <h1>{{ categoria.nombre }}</h1>
+  </header>
+  @if (estado === 'error') {
+    <div role="alert">No se pudieron cargar las estadísticas. <button class="suave" (click)="cargar()">Reintentar</button></div>
+  } @else if (estado === 'cargando') {
+    <p role="status">Calculando estadísticas…</p>
+  } @else if (!datos.total) {
+    <p>Aún no hay títulos para calcular estadísticas. <a class="enlace" [routerLink]="'/lista' + categoria.ruta">Abrir catálogo</a></p>
+  } @else {
+    <div class="controles">
+      @if (filtro) {
+        <button class="primario" (click)="filtrar()">Quitar filtro · {{ filtro }} ×</button>
+      } @else {
+        <span>Selecciona una barra para filtrar los datos.</span>
+      }
+      <a class="enlace" [routerLink]="'/lista' + categoria.ruta">Ver catálogo ↗</a>
     </div>
-    <div class="card">
-      <canvas id="segunda-grafica"></canvas>
-      <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-        <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-      </div>
+    <dl class="cifras" aria-live="polite">
+      <div><dt>Títulos</dt><dd>{{ datos.total }}</dd></div>
+      <div><dt>Nota media</dt><dd>{{ datos.nota }}</dd></div>
+      <div><dt>Duración media</dt><dd>{{ datos.duracion }}</dd></div>
+    </dl>
+    <div class="paneles">
+      @if (datos.anios.length) {
+        <section class="panel">
+          <h2>Títulos por año</h2>
+          <div class="anios">
+            @for (periodo of datos.anios; track periodo.anio) {
+              <div><strong>{{ periodo.total }}</strong><i [style.height.%]="periodo.altura" aria-hidden="true"></i>{{ periodo.anio }}</div>
+            }
+          </div>
+        </section>
+      }
+      @for (grupo of datos.grupos; track grupo.clave) {
+        <section class="panel">
+          <h2>{{ grupo.titulo }}</h2>
+          @for (fila of grupo.filas; track fila.nombre) {
+            <button type="button" class="barra" (click)="filtrar(grupo.clave, fila.nombre)">
+              <span>{{ fila.nombre }}</span>
+              <span aria-hidden="true" class="pista">
+                <i [style.width.%]="fila.total / datos.total * 100" [style.background]="categoria.color"></i>
+              </span>
+              <strong>{{ fila.total }}</strong>
+            </button>
+          }
+        </section>
+      }
+      @if (datos.mejores.length) {
+        <section class="panel">
+          <h2>Mejor valorados</h2>
+          @for (obra of datos.mejores; track obra.id) {
+            <a class="favorito" [routerLink]="'/lista' + categoria.ruta" [queryParams]="{id: obra.id}">
+              <span>{{ obra.nombre }}</span><strong>★ {{ obra.puntos }}</strong>
+            </a>
+          }
+        </section>
+      }
+      @if (datos.palabras.length) {
+        <section class="panel">
+          <h2>Palabras en las sinopsis</h2>
+          <div class="palabras">
+            @for (palabra of datos.palabras; track palabra[0]) {
+              <span>{{ palabra[0] }} <strong>{{ palabra[1] }}</strong></span>
+            }
+          </div>
+        </section>
+      }
     </div>
-    <div class="card">
-      <canvas id="tercera-grafica"></canvas>
-      <div class="card-body">
-        <h5 class="card-title">Card titleee</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-        <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-body">
-        
-      </div>
-    </div>
-  </div>
-  
-  
-  
-  <svg id="cuarta-grafica" style="width:800px;height:800px;"></svg>
-
-  
-  
-    
-  
-  
-    
-  </main>
-  
-  
-  <div>
-    <canvas id="mapa-palabras"></canvas>
-  </div>
-     
-    
+  }
+</section>

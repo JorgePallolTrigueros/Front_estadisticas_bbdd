@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>EL ATLAS PERDIDO</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f8db88"/>
+      <stop offset="1" stop-color="#a78744"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <path fill="#597d72" d="M0 50l54 31 16 31-23 27 31 55-42 56-36 6zM240 38l-28 4-5 47-55 19 24 37-3 31 58 34 9-15z"/>
+  <g stroke="#83512d" stroke-width="1" fill="none">
+    <circle cx="120" cy="147" r="95"/><circle cx="120" cy="147" r="90"/>
+    <circle cx="120" cy="147" r="80" stroke-dasharray="2 5"/>
+    <path d="M0 147h240M120 45v208M0 27l240 240M0 267L240 27"/>
+    <path stroke-dasharray="3 4" stroke-width="3" d="M0 98q38 75 78 28t106 17q14 55 56 26"/>
+  </g>
+  <g transform="translate(120 147)">
+    <path id="north" fill="#162f32" d="M0-94l17 77-17 17-17-17z"/>
+    <use href="#north" transform="rotate(90)"/><use href="#north" transform="rotate(180)"/><use href="#north" transform="rotate(270)"/>
+    <path fill="#b9482b" d="M0-94v94l17-17zM0 94V0l-17 17zM94 0H0l17 17zM-94 0H0l-17-17z"/>
+    <circle r="9" fill="#f3c369"/>
+  </g>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#1c3032" font-family="Georgia,serif" font-size="27" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="276">EL ATLAS</text>
+    <text x="120" y="305.7">PERDIDO</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">NIL SOTOCLARO</text>
+  </g>
+</svg>

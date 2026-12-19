@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>ÓRBITA DE SAL</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0e1a31"/>
+      <stop offset="1" stop-color="#425969"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <path id="stars" stroke="#fff1d2" stroke-linecap="round" stroke-width="1.6" d="M17 43h.1m32 4h.1m66-23h.1m81 17h.1M55 15h.1M11 80h.1M157 39h.1M180 11h.1M222 79h.1M42 129h.1M212 140h.1M28 103h.1M199 97h.1M88 64h.1M77 26h.1"/>
+  <use href="#stars" transform="translate(32 53) scale(.8)" opacity=".55"/>
+  <circle cx="127" cy="134" r="77" fill="#fd8855"/>
+  <path d="M55 107q41-41 131-21a77 77 0 0 1-59 125 77 77 0 0 0-72-104" fill="#e45336"/>
+  <g transform="rotate(-23 120 135)" fill="none" stroke="#fce2ac">
+    <path d="M50 126C-11 125-24 154 120 154S256 126 197 126" stroke-width="7"/>
+    <path d="M42 121C-34 121-28 164 120 164S283 120 204 121"/>
+    <ellipse cx="120" cy="134" rx="119" ry="104" opacity=".42"/>
+  </g>
+  <path fill="#ccd4c0" d="M0 186l27 10 32-19 38 25 25-2 40-28 31 16 21-26 26 17v93H0z"/>
+  <path fill="#576c82" d="M0 190l31 14 29-27-6 25 39 15 54-22 15-23 4 23 48-33-10 27 36-9v106H0z"/>
+  <path fill="#182939" d="M0 210q106 37 240-7v147H0z"/>
+  <path fill="#fff5c9" d="M96 247l51-26-12 5zM61 220l23 18 19 1z"/>
+  <path fill="#101b29" d="M0 218l76 15 37 14 45-22 82-8v133H0z"/>
+  <circle cx="120" cy="218" r="3" fill="#fff5d5"/>
+  <path stroke="#fff5d5" stroke-width="2.2" d="M117 231v-9h6v9m-4-10v18m2-18v18" fill="none"/>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#ffe8be" font-family="Arial,sans-serif" font-size="29" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="278">ÓRBITA</text>
+    <text x="120" y="309.9">DE SAL</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">IRIA LUNAVERDE</text>
+  </g>
+</svg>

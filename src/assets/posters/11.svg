@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>JARDÍN DE CRISTAL</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102733"/>
+      <stop offset="1" stop-color="#387f72"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <circle cx="120" cy="135" r="98" stroke="#f4d296" stroke-width=".7" fill="none"/>
+  <path stroke="#f4d296" stroke-width=".8" d="M120 17v232M13 135h214"/>
+  <g transform="translate(120 135)">
+    <g id="petal" stroke="#faeac4" stroke-width=".8" fill="#9ad4b2">
+      <path d="M0 0L-22-52 0-98 22-52z"/>
+      <path d="M0 0V-98l22 46z" fill="#d2becf"/>
+      <path d="M-22-52h44L0 0z" fill="#67ac99"/>
+    </g>
+    <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+    <circle r="33" fill="#edb39c" stroke="#f4d296"/>
+    <circle r="26" fill="#173442"/>
+    <path fill="#f4d296" d="M0-21l5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/>
+  </g>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#fff0c8" font-family="Georgia,serif" font-size="26" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="275">JARDÍN DE</text>
+    <text x="120" y="303.6">CRISTAL</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">LÍA MONTEAZUL</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>CIELO DE COBRE</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#8b3241"/>
+      <stop offset="1" stop-color="#ffa755"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <circle cx="120" cy="163" r="90" fill="#ffb452"/>
+  <path fill="#ffeac7" d="M0 95l146 11L0 83zm108-39 132 10V53z"/>
+  <path fill="#a54332" d="M0 151h26v-21h15v63h7v-32h33v31h11v-15h28v-57h20v73h26v-40h25v28h17v-39h32v154H0z"/>
+  <path fill="#452235" d="M0 198h47v-16h43v27h41v-35h21v-36h7v-18h8v-15h5v15h9v18h9v61h23v-44h27v195H0z"/>
+  <g id="ventanas" fill="#ffb658"><path d="M160 145h3v7h-3zm8 0h3v7h-3zm8 0h3v7h-3z"/></g>
+  <use href="#ventanas" y="12"/><use href="#ventanas" y="24"/><use href="#ventanas" x="-106" y="46"/>
+  <path fill="#281927" d="M0 179h19v66h36v-14h26v-17h39v35h42v-42h29v-23h49v166H0z"/>
+  <path stroke="#ffa675" d="M0 158q134 98 240-33M0 166q134 98 240-33" fill="none"/>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#ffb96a" font-family="Arial,sans-serif" font-size="27" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="276">CIELO DE</text>
+    <text x="120" y="305.7">COBRE</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">VERA MIRALUZ</text>
+  </g>
+</svg>
