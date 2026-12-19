@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>BAJO DOS LUNAS</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#2f1e53"/>
+      <stop offset="1" stop-color="#e77768"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <path id="stars" stroke="#fff1d2" stroke-linecap="round" stroke-width="1.6" d="M17 43h.1m32 4h.1m66-23h.1m81 17h.1M55 15h.1M11 80h.1M157 39h.1M180 11h.1M222 79h.1M42 129h.1M212 140h.1M28 103h.1M199 97h.1M88 64h.1M77 26h.1"/>
+  <use href="#stars" transform="translate(32 53) scale(.8)" opacity=".55"/>
+  <circle cx="89" cy="110" r="64" fill="#ffc585"/>
+  <circle cx="169" cy="68" r="23" fill="#b7c8fa"/>
+  <path fill="#cd634f" d="M0 184q56-87 140-13l100-19v104H0z"/>
+  <path fill="#8b395a" d="M0 220l39-73 28 12 19 37 154-26v95H0z"/>
+  <path fill="#30213e" d="M0 206q94 49 240-21v165H0z"/>
+  <path fill="#321b39" d="M144 218L156 79l25 21 3 112z"/>
+  <path fill="#ff8865" d="M144 218L156 79l5 140z"/>
+  <path fill="#ffda9d" d="M111 221l3-20 4 18z"/><circle cx="114" cy="201" r="2" fill="#f1cb92"/>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#fff0c8" font-family="Georgia,serif" font-size="29" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="271">BAJO DOS</text>
+    <text x="120" y="302.9">LUNAS</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">IRIA LUNAVERDE</text>
+  </g>
+</svg>

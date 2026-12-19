@@ -1,8 +1,14 @@
-.bar {
-    fill: steelblue;
-}
-.label {
-    fill: #000;
-    font: 12px sans-serif;
-    text-anchor: end;
-}
+.controles, .favorito, .palabras { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.controles, .favorito { justify-content: space-between; }
+.controles { font-size: .88rem; color: var(--gris); }
+.cifras { margin: 1.6rem 0 2rem; }
+.panel h2 { margin-bottom: 1.2rem; }
+.anios { display: flex; gap: .5rem; height: 13rem; overflow-x: auto; padding-bottom: .35rem; }
+.anios div { display: flex; flex: 1 0 2.5rem; flex-direction: column; justify-content: end; align-items: center; gap: .55rem; font-size: .8rem; color: var(--gris); }
+.anios i { display: block; width: min(74%, 2.5rem); max-height: 76%; background: var(--menta); border-radius: .3rem .3rem 0 0; animation: subir .55s both; transform-origin: bottom; }
+.barra { display: grid; width: 100%; gap: .7rem; grid-template-columns: minmax(0, 38%) 1fr 2rem; align-items: center; text-align: left; padding: .6rem 0; font-size: .9rem; }
+.barra strong { text-align: right; }
+.barra:hover, .favorito:hover, strong { color: var(--luz); }
+.favorito { padding-block: .6rem; }
+.palabras span { background: #292a2e; border-radius: .4rem; padding: .5rem .7rem; font-size: .91rem; }
+@keyframes subir { from { transform: scaleY(0); } }

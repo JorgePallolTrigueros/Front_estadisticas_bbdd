@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>LA CIUDAD SUMERGIDA</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#9bedd5"/>
+      <stop offset="1" stop-color="#00324a"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <path fill="#d0ffe5" opacity=".33" d="M116 0L17 188 92 0zM131 0l31 272L111 0zM70 0L0 83V71L59 0zM167 0l73 129V96L185 0z"/>
+  <path stroke="#f7fde1" opacity=".6" stroke-width="3" d="M0 14q24-9 58-3t75-1 56 1 60-4M57 18q39 4 76-1t58 0"/>
+  <g fill="#185a63">
+    <path d="M0 133h17v18h22v-28h29v19h41v-26q0-12 12-17 11 5 11 17v27h26v-31h35v34h47v108H0z"/>
+    <path stroke="#185a63" d="M121 99v-20m48 48V80M54 129V87"/>
+  </g>
+  <path fill="#164a55" d="M-5 89h23v34h4q11-33 42-16v11q-33-9-33 48v24h-36zM181 98h42V84h22v149h-20v-61q0-42-44-35z"/>
+  <path fill="#0b3645" fill-rule="evenodd" d="M0 161l53 24 6-69h29v27h65v-20h20v71l67-55v211H0zM89 213v-27a32 32 0 0 1 64 0v27z"/>
+  <path d="M84 213v-27a37 37 0 0 1 74 0v27M53 125h41m53 7h33M91 141h57" stroke="#7ab5a5" stroke-width="3" fill="none"/>
+  <path fill="#062938" d="M0 155q47 73 123 67t117-44v172H0z"/>
+  <path id="fish" fill="#0c3f4b" d="M0 0q7-7 17 0l6-4-1 8-5-4Q8 7 0 0z"/>
+  <use href="#fish" x="67" y="58"/><use href="#fish" x="104" y="68"/><use href="#fish" x="93" y="47"/>
+  <use href="#fish" x="167" y="67"/><use href="#fish" x="56" y="78"/>
+  <path fill="#ffd38d" d="M118 185l-7-3v6l7-3q9-6 14 0-6 6-14 0"/>
+  <path fill="#588d89" d="M102 223h36l9 4H94zM87 231h67l8 5H78zM69 240h101l8 6H61z"/>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#feebbc" font-family="Georgia,serif" font-size="24" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="278">LA CIUDAD</text>
+    <text x="120" y="304.4">SUMERGIDA</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">NIL SOTOCLARO</text>
+  </g>
+</svg>

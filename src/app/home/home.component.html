@@ -1,3 +1,66 @@
-<p>pagina principal</p>
+<section class="pagina">
+  @if (cargando) {
+    <p role="status">Abriendo la colección…</p>
+  } @else {
+    @if (fallos) {
+      <div role="alert">
+        {{ fallos === colecciones.length ? 'No se pudo conectar con el catálogo.' : 'Faltan datos de algunas colecciones.' }}
+        <button class="suave" (click)="cargar()">Reintentar</button>
+      </div>
+    }
+    <div class="escenario">
+      <div class="resumen">
+        <p class="etiqueta">{{ catalogo.estatico ? 'Archivo de muestra' : 'Archivo personal' }}</p>
+        <h1>Mi colección<span>.</span></h1>
+        <dl class="cifras">
+          <div><dt>Títulos</dt><dd>{{ total }}</dd></div>
+          <div><dt>Categorías</dt><dd>{{ colecciones.length - fallos }}</dd></div>
+          <div><dt>Nota media</dt><dd>{{ nota }}</dd></div>
+        </dl>
+        <div class="acciones">
+          <a class="primario" routerLink="/listapelis">Explorar catálogo <span aria-hidden="true">→</span></a>
+          <a class="suave" routerLink="/estadisticapelis">Ver estadísticas</a>
+        </div>
+      </div>
+      @if (destacadas.length) {
+        <div class="cartelera" aria-label="Portadas destacadas">
+          @for (item of destacadas; track item.obra) {
+            <a [routerLink]="'/lista' + item.categoria.ruta" [queryParams]="{id: item.obra.id}"
+               [attr.aria-label]="'Ver ' + item.obra.nombre">
+              <app-portada [obra]="item.obra" [color]="item.categoria.color" />
+            </a>
+          }
+        </div>
+      }
+    </div>
 
-
+    <div class="paneles">
+      <section class="panel">
+        <h2>Categorías</h2>
+        @for (grupo of colecciones; track grupo.categoria.recurso) {
+          <a class="categoria" [routerLink]="'/lista' + grupo.categoria.ruta">
+            <span>{{ grupo.categoria.nombre }}</span>
+            <span class="pista" aria-hidden="true">
+              <i [style.width.%]="total ? (grupo.obras?.length ?? 0) * 100 / total : 0"
+                 [style.background]="grupo.categoria.color"></i>
+            </span>
+            <strong>{{ grupo.obras?.length ?? '—' }}</strong>
+          </a>
+        }
+      </section>
+      @if (favoritas.length) {
+        <section class="panel">
+          <h2>Mejor valorados</h2>
+          @for (item of favoritas; track item.obra) {
+            <a class="favorita" [routerLink]="'/lista' + item.categoria.ruta" [queryParams]="{id: item.obra.id}">
+              <app-portada [obra]="item.obra" [color]="item.categoria.color" />
+              <span><strong>{{ item.obra.nombre }}</strong><small>{{ item.categoria.nombre }}
+                @if (item.obra.anio) { · {{ item.obra.anio }} }</small></span>
+              <b>★ {{ item.obra.puntos }}</b>
+            </a>
+          }
+        </section>
+      }
+    </div>
+  }
+</section>

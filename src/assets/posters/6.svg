@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>LA CASA DEL BOSQUE</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a2bf94"/>
+      <stop offset="1" stop-color="#324943"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <circle cx="123" cy="108" r="61" fill="#f2d589"/>
+  <defs><path id="tree" d="M0 0l-7 27 4-2-8 20 5-2-8 17h12v8h4v-8h12L6 43l5 2-8-20 4 2z"/></defs>
+  <g fill="#546d57"><use href="#tree" transform="translate(0,75) scale(1.8)"/><use href="#tree" transform="translate(20,106) scale(1.8)"/><use href="#tree" transform="translate(40,81) scale(1.8)"/><use href="#tree" transform="translate(60,112) scale(1.8)"/><use href="#tree" transform="translate(80,87) scale(1.8)"/><use href="#tree" transform="translate(100,118) scale(1.8)"/><use href="#tree" transform="translate(120,93) scale(1.8)"/><use href="#tree" transform="translate(140,124) scale(1.8)"/><use href="#tree" transform="translate(160,99) scale(1.8)"/><use href="#tree" transform="translate(180,130) scale(1.8)"/><use href="#tree" transform="translate(200,105) scale(1.8)"/><use href="#tree" transform="translate(220,80) scale(1.8)"/><use href="#tree" transform="translate(240,111) scale(1.8)"/></g>
+  <g fill="#1e3d31"><use href="#tree" transform="translate(0,12) scale(2.4)"/><use href="#tree" transform="translate(30,139) scale(2.4)"/><use href="#tree" transform="translate(60,130) scale(2.4)"/><use href="#tree" transform="translate(90,121) scale(2.4)"/><use href="#tree" transform="translate(120,112) scale(2.4)"/><use href="#tree" transform="translate(150,103) scale(2.4)"/><use href="#tree" transform="translate(180,139) scale(2.4)"/><use href="#tree" transform="translate(210,130) scale(2.4)"/><use href="#tree" transform="translate(240,12) scale(2.4)"/></g>
+  <path fill="#122d2d" d="M0 165q104 76 240-5v190H0z"/>
+  <path fill="#bf6140" d="M89 175h70v37H89z"/>
+  <path fill="#182826" d="M76 178l47-45 47 45z"/>
+  <path fill="#fbda7b" d="M98 183h12v14H98zm29 0h17v29h-17zm0 29h17l29 23h-45z"/>
+  <g fill="#132f2c"><use href="#tree" transform="translate(48 66) scale(2.8)"/><use href="#tree" transform="translate(198 63) scale(2.9)"/></g>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#fff0c8" font-family="Georgia,serif" font-size="23" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="278">LA CASA</text>
+    <text x="120" y="303.3">DEL BOSQUE</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">JOANA CARDELUZ</text>
+  </g>
+</svg>

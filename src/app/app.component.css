@@ -1,0 +1,21 @@
+.cabecera { border-bottom: 1px solid var(--borde); background: #101113; }
+.fila, .marca, nav, .cuenta, footer, .selector { display: flex; align-items: center; }
+.fila { min-height: 78px; justify-content: space-between; gap: 1rem; }
+.marca { gap: .65rem; font-size: 1.32rem; font-weight: 750; letter-spacing: -.05em; }
+nav { gap: clamp(.85rem, 3vw, 2.4rem); align-self: stretch; }
+nav a { display: grid; align-items: center; position: relative; font-size: .94rem; font-weight: 550; color: var(--gris); height: 100%; }
+nav a:hover, nav a[aria-current], .cuenta a:hover { color: var(--luz); }
+nav a[aria-current]::after { content: ''; position: absolute; inset: auto 0 -1px; background: var(--luz); height: 2px; }
+.cuenta { min-width: 9.5rem; justify-content: end; color: var(--gris); font-size: .85rem; }
+.demo { border-radius: 2rem; background: #1a2a27; color: var(--menta); padding: .4rem .8rem; }
+.demo::before { content: ''; display: inline-block; background: currentColor; width: .43rem; height: .43rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
+.selector { position: absolute; top: 3.2rem; right: 0; gap: .8rem; }
+.selector select { width: auto; min-width: 12rem; }
+footer { justify-content: space-between; padding-block: 1.5rem; gap: .5rem; color: var(--gris); font-size: .82rem; border-top: 1px solid var(--borde); flex-wrap: wrap; }
+@media (max-width: 740px) {
+  .fila { padding-top: 1rem; flex-wrap: wrap; gap: .4rem; }
+  nav { order: 3; width: 100%; justify-content: space-around; height: 3rem; }
+  .cuenta { min-width: auto; }
+  .marca { font-size: 1.13rem; }
+  .selector { position: static; justify-content: space-between; padding-top: 1.4rem; }
+}

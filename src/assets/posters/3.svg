@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>EL ÚLTIMO FARO</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ec643e"/>
+      <stop offset="1" stop-color="#ffde81"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <circle cx="99" cy="147" r="81" fill="#ffda87"/>
+  <path fill="#c15f35" d="M0 176l52 5 33 12 23-5 34 8H0z"/>
+  <path fill="#3f7d78" d="M0 196h240v154H0z"/>
+  <path d="M0 206h73m-42 7h36m-16-9h30m10-4h35M8 239h51m-27-7h48" stroke="#e9be6d" stroke-width="2"/>
+  <path id="birds" fill="none" stroke="#253637" stroke-width="1.6" d="M28 91q5-1 8 4 3-6 10-6m-2 12q4 0 7 3 2-4 7-5m9-14q5 1 7 4 3-3 7-4"/>
+  <path fill="#fff1aa" d="M174 100L0 82v66z" opacity=".74"/>
+  <path fill="#f3deb1" d="M160 180l8-75h12l8 75"/>
+  <path fill="#173637" d="M171 79h6v15h-6zM160 96l14-10 14 10zM163 105h22v4h-22zM179 106h3l8 74h-15zM171 116h3v7h-3zM171 137h3v7h-3zM169 159h5v19h-5z"/>
+  <path stroke="#173637" stroke-width="2" d="M166 96v11m16-11v11"/>
+  <path fill="#2a4e48" d="M95 220l21-37 34-7 23-4 67 19v124H69z"/>
+  <path fill="#132f30" d="M0 263l67-20 17-28 25-4 21-21 25 7 29-22 36 2 20-16v189H0z"/>
+  <path fill="#e99c4b" d="M50 245l27-11 13-21-9 23zm56-25 16-21 20-7z"/>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#fff0c8" font-family="Georgia,serif" font-size="27" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="272">EL ÚLTIMO</text>
+    <text x="120" y="301.7">FARO</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">VERA MIRALUZ</text>
+  </g>
+</svg>

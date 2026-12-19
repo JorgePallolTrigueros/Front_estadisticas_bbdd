@@ -1,84 +1,34 @@
-.card-group {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-
-.card {
-  flex: 0 0 calc(33% - 30px); /* Calcula el ancho como el 33% del contenedor menos 10px */
-  margin: 15px !important; /* Añade un pequeño margen para separar los elementos, ajusta según sea necesario */
-  box-sizing: border-box;
-  padding: 10px;
-  border: solid 1px #AAA !important;
-}
-
-
-button {
-  padding: 5px 10px;
-  margin: 0 5px;
-  border: 1px solid #007bff;
-  background-color: #fff;
-  color: #007bff;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
-  border-radius: 5px;
-}
-
-/* Estilo para el botón de la página actual (deshabilitado) */
-button[disabled] {
-  background-color: #007bff;
-  color: #fff;
-  cursor: not-allowed;
-}
-
-/* Estilo para botones al pasar el mouse, excluyendo el deshabilitado */
-button:not([disabled]):hover {
-  background-color: #0056b3;
-  color: #fff;
-}
-
-
-.descripcion-limite {
-  width: 100%; /* Ajusta esto según el ancho deseado */
-  height: 90px; /* Ajusta para controlar la altura y, por ende, el texto visible */
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.card-img-top {
-  max-height: 200px;
-  width: max-content;
-  margin: 0 auto;
-}
-
-
-
-
-
-.popup-casero {
-position: fixed; /* Posicionamiento fijo respecto al viewport */
-left: 50%; /* Centrado horizontal */
-top: 50%; /* Centrado vertical */
-transform: translate(-50%, -50%); /* Ajuste fino del centrado */
-width: 80%; /* Ancho del popup */
-max-width: 600px; /* Ancho máximo para grandes pantallas */
-padding: 20px; /* Espaciado interno */
-background-color: white; /* Fondo del popup */
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Sombra para destacar */
-z-index: 1000; /* Asegura que el popup esté sobre otros elementos */
-}
-/* Fondo semi-transparente detrás del popup para efecto modal */
-.popup-casero-fondo {
-position: fixed; /* Posicionamiento fijo respecto al viewport */
-top: 0;
-left: 0;
-width: 100%; /* Cobertura completa del ancho */
-height: 100%; /* Cobertura completa del alto */
-background-color: rgba(0, 0, 0, 0.5); /* Semi-transparencia */
-z-index: 999; /* Justo debajo del popup para permitir interacción */
-}
-.popup-casero img {
-max-height: 100px;
+.busqueda, .coincidencias, .paginador, .datos, .cabecera-ficha { display: flex; align-items: center; gap: .85rem; }
+.busqueda { align-items: end; flex-wrap: wrap; }
+.busqueda label { flex: 1 1 12rem; }
+.busqueda label:first-child { flex-grow: 2; }
+.coincidencias { margin: 1.4rem 0; color: var(--gris); font-size: .88rem; flex-wrap: wrap; }
+.coincidencias a { color: var(--luz); margin-left: auto; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.tarjeta { display: grid; grid-template-columns: 35% 1fr; text-align: left; align-items: center;
+  background: var(--panel); border: 1px solid var(--borde); border-radius: 1rem; overflow: hidden; max-width: 29rem; }
+.tarjeta:hover { border-color: var(--luz); transform: translateY(-3px); }
+.tarjeta app-portada { height: 100%; width: 100%; }
+.texto { display: grid; gap: .5rem; padding: 1rem; font-size: .86rem; color: var(--gris); min-width: 0; }
+.texto strong { font: 1.45rem/1.1 Georgia, serif; color: var(--blanco); }
+.texto > :not(.datos) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.texto strong { -webkit-line-clamp: 3; }
+.datos, .nota { font-variant-numeric: tabular-nums; }
+.nota { color: var(--luz); }
+.paginador { margin-block: 2rem; justify-content: center; gap: .3rem; }
+.paginador button { padding: .5rem; width: min(2.6rem, 11vw); }
+.paginador [aria-current] { background: var(--luz); color: #141414; }
+.cabecera-ficha { justify-content: space-between; margin-bottom: 1rem; }
+.detalle { display: grid; grid-template-columns: minmax(6rem, 35%) 1fr; gap: 1.4rem; align-items: center; }
+.detalle app-portada { border-radius: .6rem; }
+.detalle p { margin: .6rem 0; color: var(--gris); }
+.detalle p:empty { display: none; }
+.descripcion { white-space: pre-line; line-height: 1.6; margin-top: 1.3rem; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem),1fr)); gap: .85rem; margin-top: 1rem; }
+.entero { grid-column: 1/-1; }
+input.ng-dirty.ng-invalid { border-color: #f79b87; }
+@media (max-width: 550px) {
+  .busqueda label { flex-basis: 100%; }
+  .busqueda label:last-of-type { flex-basis: 8rem; }
+  .detalle { gap: .8rem; }
 }

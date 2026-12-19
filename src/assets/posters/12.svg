@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>EL VIAJE DE VERA</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#d85242"/>
+      <stop offset="1" stop-color="#f2ca7b"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <circle cx="119" cy="111" r="69" fill="#fcd46a"/>
+  <path fill="#74516a" d="M0 165l56-45 44 12 60-29 89 49v93H0z"/>
+  <path fill="#3c5459" d="M0 166l33-16 38 18 143-39 26 19v202H0z"/>
+  <path fill="#183839" d="M0 172l119 1 121 21v156H0z"/>
+  <path fill="#f8cc79" d="M46 175q141 4 120 18t35 56h-91q-50-34 7-51t-71-23"/>
+  <g transform="translate(121 188)">
+    <path fill="#f5dd9b" d="M0 3l6-27h33L50-7V5z"/>
+    <path fill="#163942" d="M8-21h28l6 12H5z"/>
+    <path fill="#d64134" d="M0-5h50V5H0z"/>
+    <circle cx="9" cy="5" r="5" fill="#183839"/><circle cx="42" cy="5" r="5" fill="#183839"/>
+  </g>
+  <path id="birds" fill="none" stroke="#253637" stroke-width="1.6" d="M28 91q5-1 8 4 3-6 10-6m-2 12q4 0 7 3 2-4 7-5m9-14q5 1 7 4 3-3 7-4"/>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#fff0c8" font-family="Georgia,serif" font-size="26" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="277">EL VIAJE</text>
+    <text x="120" y="305.6">DE VERA</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">TEO BRISAMAR</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">
+  <title>ESTACIÓN POLAR</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102b54"/>
+      <stop offset="1" stop-color="#6fd7ba"/>
+    </linearGradient>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h240v350H0z"/>
+  <path id="stars" stroke="#fff1d2" stroke-linecap="round" stroke-width="1.6" d="M17 43h.1m32 4h.1m66-23h.1m81 17h.1M55 15h.1M11 80h.1M157 39h.1M180 11h.1M222 79h.1M42 129h.1M212 140h.1M28 103h.1M199 97h.1M88 64h.1M77 26h.1"/>
+  <use href="#stars" transform="translate(32 53) scale(.8)" opacity=".55"/>
+  <path fill="#70f1ce" opacity=".62" d="M-20 151Q61 5 138 61T270-23Q250 136 154 92T-20 151"/>
+  <path fill="#f9eefb" d="M0 178l51-26 16 15 28-23 53 50 42-38 50-17v211H0z"/>
+  <path fill="#7992c3" d="M0 178l51-26-10 37 26-22 28-23-8 41 61 9 42-38-11 33 61-50v86H0z"/>
+  <path fill="#243966" d="M0 208l35 5 5-9 22-4 73 4 46-6 59 7v145H0z"/>
+  <path fill="#fbddc1" d="M0 215l75 10 26-11 56 19 83-15v29H0z"/>
+  <path fill="#d64c42" d="M93 185h52v19H93z"/>
+  <path fill="#152744" d="M87 186l10-8h45l9 8zm12-7v-24h1v24zm7 12h8v13h-8z"/>
+  <path fill="#ffda91" d="M121 190h6v6h-6zm11 0h6v6h-6z"/>
+  <path filter="url(#grain)" d="M0 0h240v350H0z" opacity=".27"/>
+  <g fill="#f9f3db" font-family="Arial,sans-serif" font-size="27" text-anchor="middle" font-weight="bold" letter-spacing="1.5">
+    <text x="120" y="279">ESTACIÓN</text>
+    <text x="120" y="308.7">POLAR</text>
+    <text x="120" y="332" font-size="7" font-family="Arial,sans-serif" letter-spacing="2.1">HUGO VALDEORO</text>
+  </g>
+</svg>

@@ -1,45 +1,65 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
-import { RouterOutlet, RouterLink } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Catalogo, categorias } from './catalogo';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [
-    CommonModule, 
-    RouterOutlet,
-    RouterLink,
-    ButtonModule,
-    FormsModule,
-    DialogModule,
-    HttpClientModule 
-  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [RouterLink, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
+export class AppComponent {
+  private readonly router = inject(Router);
+  private readonly ruta = inject(ActivatedRoute);
+  readonly catalogo = inject(Catalogo);
+  readonly categorias = categorias;
+  categoria = categorias[0];
+  vista = '';
+  error = '';
+  comprobando = false;
 
-export class AppComponent{
-
-
-  public w3_open(): void {
-    (document.getElementById("mySidebar") as any).style.display = "block";
-    (document.getElementById("myOverlay") as any).style.display = "block";
+  constructor() {
+    this.router.events.pipe(
+      filter(evento => evento instanceof NavigationEnd), takeUntilDestroyed()
+    ).subscribe(() => {
+      const actual = this.ruta.firstChild?.snapshot;
+      this.categoria = actual?.data['categoria'] ?? categorias[0];
+      this.vista = actual?.data['categoria']
+        ? (actual.routeConfig?.path?.startsWith('lista') ? 'lista' : 'estadistica') : '';
+    });
+    this.comprobar();
   }
 
-  public w3_close(): void {
-    (document.getElementById("mySidebar") as any).style.display = "none";
-    (document.getElementById("myOverlay") as any).style.display = "none";
-  }
-  /*
-  private onClick(element:any): void {
-    document.getElementById("img01").src = element.src;
-    document.getElementById("modal01").style.display = "block";
-    var captionText = document.getElementById("caption");
-    captionText.innerHTML = element.alt;
-  }*/
+  @ViewChild('acceso') acceso?: ElementRef<HTMLDialogElement>;
 
+  abrirAcceso(): void {
+    this.error = '';
+    this.acceso?.nativeElement.showModal();
+  }
+
+  cambiar(ruta: string): void {
+    this.router.navigate(['/' + this.vista + ruta]);
+  }
+
+  comprobar(dialogo?: HTMLDialogElement, campo?: HTMLInputElement): void {
+    if (this.comprobando) return;
+    this.comprobando = true;
+    this.error = '';
+    this.catalogo.comprobar(campo?.value).subscribe({
+      next: acceso => {
+        this.comprobando = false;
+        if (!dialogo) return;
+        if (acceso.editor) dialogo.close();
+        else this.error = 'Clave no válida. Vuelve a intentarlo.';
+      },
+      error: () => {
+        this.comprobando = false;
+        this.error = 'No se pudo comprobar el acceso a la colección.';
+      }
+    });
+    if (campo) campo.value = '';
+  }
 }
